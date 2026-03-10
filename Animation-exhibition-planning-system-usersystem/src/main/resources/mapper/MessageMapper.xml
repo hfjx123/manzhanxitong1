@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.authguard.usersystem.mapper.MessageMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="MessageResultMap" type="com.authguard.usersystem.entity.Message">
+        <id property="messageId" column="message_id" />
+        <result property="accountId" column="account_id" />
+        <result property="messageName" column="message_name" />
+        <result property="messageAge" column="message_age" />
+        <result property="messageSex" column="message_sex" />
+        <result property="messageAddress" column="message_address" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <!-- 根据 accountId 查询用户信息 -->
+    <select id="selectByAccountId" parameterType="long" resultMap="MessageResultMap">
+        SELECT message_id, account_id, message_name, message_age, message_sex, message_address,
+               create_by, create_time, update_by, update_time
+        FROM us_message
+        WHERE account_id = #{accountId}
+    </select>
+
+    <!-- 更新用户信息 -->
+    <update id="updateMessage" parameterType="com.authguard.usersystem.entity.Message">
+        UPDATE us_message
+        SET message_name = #{messageName},
+            message_age = #{messageAge},
+            message_sex = #{messageSex},
+            message_address = #{messageAddress},
+            update_by = #{updateBy},
+            update_time = #{updateTime}
+        WHERE message_id = #{messageId}
+    </update>
+
+    <!-- 插入用户信息 -->
+    <insert id="insertMessage" parameterType="com.authguard.usersystem.entity.Message" useGeneratedKeys="true" keyProperty="messageId">
+        INSERT INTO us_message (
+            account_id, message_name, message_age, message_sex, message_address,
+            create_by, create_time, update_by, update_time
+        ) VALUES (
+                     #{accountId}, #{messageName}, #{messageAge}, #{messageSex}, #{messageAddress},
+                     #{createBy}, #{createTime}, #{updateBy}, #{updateTime}
+                 )
+    </insert>
+
+</mapper>

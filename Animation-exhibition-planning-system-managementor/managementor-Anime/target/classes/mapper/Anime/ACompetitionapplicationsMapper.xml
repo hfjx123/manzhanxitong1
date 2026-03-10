@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.managementor.Anime.mapper.ACompetitionapplicationsMapper">
+    
+    <resultMap type="ACompetitionapplications" id="ACompetitionapplicationsResult">
+        <result property="applicationId"    column="application_id"    />
+        <result property="competitionId"    column="competition_id"    />
+        <result property="uId"    column="u_id"    />
+        <result property="applyTime"    column="apply_time"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectACompetitionapplicationsVo">
+        select application_id, competition_id, u_id, apply_time, status, create_by, create_time, update_by, update_time, remark from a_competitionapplications
+    </sql>
+
+    <select id="selectACompetitionapplicationsList" parameterType="ACompetitionapplications" resultMap="ACompetitionapplicationsResult">
+        <include refid="selectACompetitionapplicationsVo"/>
+        <where>  
+            <if test="competitionId != null "> and competition_id = #{competitionId}</if>
+            <if test="uId != null "> and u_id = #{uId}</if>
+            <if test="status != null "> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectACompetitionapplicationsByApplicationId" parameterType="Long" resultMap="ACompetitionapplicationsResult">
+        <include refid="selectACompetitionapplicationsVo"/>
+        where application_id = #{applicationId}
+    </select>
+
+    <insert id="insertACompetitionapplications" parameterType="ACompetitionapplications" useGeneratedKeys="true" keyProperty="applicationId">
+        insert into a_competitionapplications
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="competitionId != null">competition_id,</if>
+            <if test="uId != null">u_id,</if>
+            <if test="applyTime != null">apply_time,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="competitionId != null">#{competitionId},</if>
+            <if test="uId != null">#{uId},</if>
+            <if test="applyTime != null">#{applyTime},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateACompetitionapplications" parameterType="ACompetitionapplications">
+        update a_competitionapplications
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="competitionId != null">competition_id = #{competitionId},</if>
+            <if test="uId != null">u_id = #{uId},</if>
+            <if test="applyTime != null">apply_time = #{applyTime},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where application_id = #{applicationId}
+    </update>
+
+    <delete id="deleteACompetitionapplicationsByApplicationId" parameterType="Long">
+        delete from a_competitionapplications where application_id = #{applicationId}
+    </delete>
+
+    <delete id="deleteACompetitionapplicationsByApplicationIds" parameterType="String">
+        delete from a_competitionapplications where application_id in 
+        <foreach item="applicationId" collection="array" open="(" separator="," close=")">
+            #{applicationId}
+        </foreach>
+    </delete>
+</mapper>

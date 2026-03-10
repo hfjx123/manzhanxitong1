@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.managementor.Anime.mapper.ACompetitionsMapper">
+    
+    <resultMap type="ACompetitions" id="ACompetitionsResult">
+        <result property="competitionId"    column="competition_id"    />
+        <result property="name"    column="name"    />
+        <result property="rules"    column="rules"    />
+        <result property="location"    column="location"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectACompetitionsVo">
+        select competition_id, name, rules, location, create_by, create_time, update_by, update_time, remark from a_competitions
+    </sql>
+
+    <select id="selectACompetitionsList" parameterType="ACompetitions" resultMap="ACompetitionsResult">
+        <include refid="selectACompetitionsVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="location != null  and location != ''"> and location = #{location}</if>
+        </where>
+    </select>
+    
+    <select id="selectACompetitionsByCompetitionId" parameterType="Long" resultMap="ACompetitionsResult">
+        <include refid="selectACompetitionsVo"/>
+        where competition_id = #{competitionId}
+    </select>
+
+    <insert id="insertACompetitions" parameterType="ACompetitions" useGeneratedKeys="true" keyProperty="competitionId">
+        insert into a_competitions
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null">name,</if>
+            <if test="rules != null">rules,</if>
+            <if test="location != null">location,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null">#{name},</if>
+            <if test="rules != null">#{rules},</if>
+            <if test="location != null">#{location},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateACompetitions" parameterType="ACompetitions">
+        update a_competitions
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null">name = #{name},</if>
+            <if test="rules != null">rules = #{rules},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where competition_id = #{competitionId}
+    </update>
+
+    <delete id="deleteACompetitionsByCompetitionId" parameterType="Long">
+        delete from a_competitions where competition_id = #{competitionId}
+    </delete>
+
+    <delete id="deleteACompetitionsByCompetitionIds" parameterType="String">
+        delete from a_competitions where competition_id in 
+        <foreach item="competitionId" collection="array" open="(" separator="," close=")">
+            #{competitionId}
+        </foreach>
+    </delete>
+</mapper>

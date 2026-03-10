@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: mall # 应用名称
+  datasource:
+    url: jdbc:mysql://localhost:3306/aeps?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml  # 确保 MyBatis 可以找到 XML 文件
+  type-aliases-package: com.authguard.usersystem.entity  #  这里要和你的实体类路径匹配
+  configuration:
+    map-underscore-to-camel-case: true # 开启驼峰命名法映射
+    cache-enabled: false # 是否开启二级缓存
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml  # MyBatis-Plus 也使用相同的 Mapper 文件
+  type-aliases-package: com.authguard.usersystem.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+server:
+  port: 9090 # 服务端口号
+
+# 管理端API配置
+management:
+  api:
+    base-url: http://localhost:8080 # 管理端API地址

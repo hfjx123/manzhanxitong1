@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.managementor.Anime.mapper.ALotteriesMapper">
+    
+    <resultMap type="ALotteries" id="ALotteriesResult">
+        <result property="lotteryId"    column="lottery_id"    />
+        <result property="name"    column="name"    />
+        <result property="description"    column="description"    />
+        <result property="location"    column="location"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectALotteriesVo">
+        select lottery_id, name, description, location, status, create_by, create_time, update_by, update_time, remark from a_lotteries
+    </sql>
+
+    <select id="selectALotteriesList" parameterType="ALotteries" resultMap="ALotteriesResult">
+        <include refid="selectALotteriesVo"/>
+        <where>  
+            <if test="lotteryId != null "> and lottery_id = #{lotteryId}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="location != null  and location != ''"> and location = #{location}</if>
+            <if test="status != null "> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectALotteriesByLotteryId" parameterType="Long" resultMap="ALotteriesResult">
+        <include refid="selectALotteriesVo"/>
+        where lottery_id = #{lotteryId}
+    </select>
+
+    <insert id="insertALotteries" parameterType="ALotteries" useGeneratedKeys="true" keyProperty="lotteryId">
+        insert into a_lotteries
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null">name,</if>
+            <if test="description != null">description,</if>
+            <if test="location != null">location,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null">#{name},</if>
+            <if test="description != null">#{description},</if>
+            <if test="location != null">#{location},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateALotteries" parameterType="ALotteries">
+        update a_lotteries
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null">name = #{name},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where lottery_id = #{lotteryId}
+    </update>
+
+    <delete id="deleteALotteriesByLotteryId" parameterType="Long">
+        delete from a_lotteries where lottery_id = #{lotteryId}
+    </delete>
+
+    <delete id="deleteALotteriesByLotteryIds" parameterType="String">
+        delete from a_lotteries where lottery_id in 
+        <foreach item="lotteryId" collection="array" open="(" separator="," close=")">
+            #{lotteryId}
+        </foreach>
+    </delete>
+</mapper>

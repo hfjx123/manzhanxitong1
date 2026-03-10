@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.managementor.Anime.mapper.ATicketMapper">
+    
+    <resultMap type="ATicket" id="ATicketResult">
+        <result property="ticketId"    column="ticket_id"    />
+        <result property="name"    column="name"    />
+        <result property="type"    column="type"    />
+        <result property="description"    column="description"    />
+        <result property="price"    column="price"    />
+        <result property="validStart"    column="valid_start"    />
+        <result property="validEnd"    column="valid_end"    />
+        <result property="number"    column="number"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectATicketVo">
+        select ticket_id, name, type, description, price, valid_start, valid_end, number, status, create_by, create_time, update_by, update_time, remark from a_ticket
+    </sql>
+
+    <select id="selectATicketList" parameterType="ATicket" resultMap="ATicketResult">
+        <include refid="selectATicketVo"/>
+        <where>  
+            <if test="ticketId != null "> and ticket_id = #{ticketId}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="type != null  and type != ''"> and type = #{type}</if>
+            <if test="status != null "> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectATicketByTicketId" parameterType="Long" resultMap="ATicketResult">
+        <include refid="selectATicketVo"/>
+        where ticket_id = #{ticketId}
+    </select>
+
+    <insert id="insertATicket" parameterType="ATicket" useGeneratedKeys="true" keyProperty="ticketId">
+        insert into a_ticket
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null">name,</if>
+            <if test="type != null">type,</if>
+            <if test="description != null">description,</if>
+            <if test="price != null">price,</if>
+            <if test="validStart != null">valid_start,</if>
+            <if test="validEnd != null">valid_end,</if>
+            <if test="number != null">number,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null">#{name},</if>
+            <if test="type != null">#{type},</if>
+            <if test="description != null">#{description},</if>
+            <if test="price != null">#{price},</if>
+            <if test="validStart != null">#{validStart},</if>
+            <if test="validEnd != null">#{validEnd},</if>
+            <if test="number != null">#{number},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateATicket" parameterType="ATicket">
+        update a_ticket
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null">name = #{name},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="validStart != null">valid_start = #{validStart},</if>
+            <if test="validEnd != null">valid_end = #{validEnd},</if>
+            <if test="number != null">number = #{number},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where ticket_id = #{ticketId}
+    </update>
+
+    <delete id="deleteATicketByTicketId" parameterType="Long">
+        delete from a_ticket where ticket_id = #{ticketId}
+    </delete>
+
+    <delete id="deleteATicketByTicketIds" parameterType="String">
+        delete from a_ticket where ticket_id in 
+        <foreach item="ticketId" collection="array" open="(" separator="," close=")">
+            #{ticketId}
+        </foreach>
+    </delete>
+</mapper>

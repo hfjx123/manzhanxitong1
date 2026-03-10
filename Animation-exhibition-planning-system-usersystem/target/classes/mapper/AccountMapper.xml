@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.authguard.usersystem.mapper.AccountMapper">
+    <insert id="insertUser" parameterType="com.authguard.usersystem.entity.Account" useGeneratedKeys="true" keyProperty="accountId">
+        INSERT INTO us_account (account_name, account_password, status, create_time, update_time)
+        VALUES (#{accountName}, #{accountPassword}, #{status}, NOW(), NOW())
+    </insert>
+
+    <select id="findByAccount" parameterType="String" resultType="com.authguard.usersystem.entity.Account">
+        SELECT * FROM us_account WHERE account_name = #{accountName};
+    </select>
+
+    <update id="updatePassword">
+        UPDATE us_account
+        SET account_password = #{newPassword},
+            update_time = NOW()
+        WHERE account_name = #{accountName};
+    </update>
+</mapper>

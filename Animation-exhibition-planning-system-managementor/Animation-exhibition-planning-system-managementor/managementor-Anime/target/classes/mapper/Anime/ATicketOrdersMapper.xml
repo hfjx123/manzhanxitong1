@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.managementor.Anime.mapper.ATicketOrdersMapper">
+    
+    <resultMap type="ATicketOrders" id="ATicketOrdersResult">
+        <result property="orderId"    column="order_id"    />
+        <result property="uId"    column="u_id"    />
+        <result property="ticketId"    column="ticket_id"    />
+        <result property="ticketCode"    column="ticket_code"    />
+        <result property="quantity"    column="quantity"    />
+        <result property="totalPrice"    column="total_price"    />
+        <result property="client"    column="client"    />
+        <result property="orderTime"    column="order_time"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectATicketOrdersVo">
+        select order_id, u_id, ticket_id, ticket_code, quantity, total_price, client, order_time, status, create_by, create_time, update_by, update_time, remark from a_ticket_orders
+    </sql>
+
+    <select id="selectATicketOrdersList" parameterType="ATicketOrders" resultMap="ATicketOrdersResult">
+        <include refid="selectATicketOrdersVo"/>
+        <where>  
+            <if test="orderId != null "> and order_id = #{orderId}</if>
+            <if test="uId != null "> and u_id = #{uId}</if>
+            <if test="ticketId != null "> and ticket_id = #{ticketId}</if>
+            <if test="ticketCode != null  and ticketCode != ''"> and ticket_code = #{ticketCode}</if>
+            <if test="client != null  and client != ''"> and client like concat('%', #{client}, '%')</if>
+            <if test="status != null "> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectATicketOrdersByOrderId" parameterType="Long" resultMap="ATicketOrdersResult">
+        <include refid="selectATicketOrdersVo"/>
+        where order_id = #{orderId}
+    </select>
+
+    <insert id="insertATicketOrders" parameterType="ATicketOrders" useGeneratedKeys="true" keyProperty="orderId">
+        insert into a_ticket_orders
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="uId != null">u_id,</if>
+            <if test="ticketId != null">ticket_id,</if>
+            <if test="ticketCode != null">ticket_code,</if>
+            <if test="quantity != null">quantity,</if>
+            <if test="totalPrice != null">total_price,</if>
+            <if test="client != null">client,</if>
+            <if test="orderTime != null">order_time,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="uId != null">#{uId},</if>
+            <if test="ticketId != null">#{ticketId},</if>
+            <if test="ticketCode != null">#{ticketCode},</if>
+            <if test="quantity != null">#{quantity},</if>
+            <if test="totalPrice != null">#{totalPrice},</if>
+            <if test="client != null">#{client},</if>
+            <if test="orderTime != null">#{orderTime},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateATicketOrders" parameterType="ATicketOrders">
+        update a_ticket_orders
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="uId != null">u_id = #{uId},</if>
+            <if test="ticketId != null">ticket_id = #{ticketId},</if>
+            <if test="ticketCode != null">ticket_code = #{ticketCode},</if>
+            <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="totalPrice != null">total_price = #{totalPrice},</if>
+            <if test="client != null">client = #{client},</if>
+            <if test="orderTime != null">order_time = #{orderTime},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where order_id = #{orderId}
+    </update>
+
+    <delete id="deleteATicketOrdersByOrderId" parameterType="Long">
+        delete from a_ticket_orders where order_id = #{orderId}
+    </delete>
+
+    <delete id="deleteATicketOrdersByOrderIds" parameterType="String">
+        delete from a_ticket_orders where order_id in 
+        <foreach item="orderId" collection="array" open="(" separator="," close=")">
+            #{orderId}
+        </foreach>
+    </delete>
+</mapper>

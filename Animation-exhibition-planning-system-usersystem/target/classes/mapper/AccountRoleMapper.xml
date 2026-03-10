@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.authguard.usersystem.mapper.AccountRoleMapper">
+    <resultMap id="AccountRoleResultMap" type="com.authguard.usersystem.entity.AccountRole">
+        <id property="id" column="id" />
+        <result property="accountId" column="account_id" />
+        <result property="roleId" column="role_id" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.authguard.usersystem.entity.AccountRole" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO us_account_roles (account_id, role_id)
+        VALUES (#{accountId}, #{roleId})
+    </insert>
+
+    <!-- 根据 accountId 查询用户的所有角色 -->
+    <select id="selectByAccountId" parameterType="long" resultMap="AccountRoleResultMap">
+        SELECT id, account_id, role_id
+        FROM us_account_roles
+        WHERE account_id = #{accountId}
+    </select>
+</mapper>

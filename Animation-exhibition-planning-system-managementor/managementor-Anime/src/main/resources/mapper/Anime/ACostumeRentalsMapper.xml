@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.managementor.Anime.mapper.ACostumeRentalsMapper">
+    
+    <resultMap type="ACostumeRentals" id="ACostumeRentalsResult">
+        <result property="rentalId"    column="rental_id"    />
+        <result property="costumeId"    column="costume_id"    />
+        <result property="uName"    column="u_name"    />
+        <result property="uPhone"    column="u_phone"    />
+        <result property="rentalTime"    column="rental_time"    />
+        <result property="returnTime"    column="return_time"    />
+        <result property="status"    column="status"    />
+        <result property="userId"    column="user_id"    />
+        <result property="deptId"    column="dept_id"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectACostumeRentalsVo">
+        select rental_id, costume_id, u_name, u_phone, rental_time, return_time, status, user_id, dept_id, create_by, create_time, update_by, update_time, remark from a_costume_rentals
+    </sql>
+
+    <select id="selectACostumeRentalsList" parameterType="ACostumeRentals" resultMap="ACostumeRentalsResult">
+        <include refid="selectACostumeRentalsVo"/>
+        <where>  
+            <if test="rentalId != null "> and rental_id = #{rentalId}</if>
+            <if test="costumeId != null  and costumeId != ''"> and costume_id = #{costumeId}</if>
+            <if test="uName != null  and uName != ''"> and u_name like concat('%', #{uName}, '%')</if>
+            <if test="uPhone != null  and uPhone != ''"> and u_phone = #{uPhone}</if>
+            <if test="status != null "> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectACostumeRentalsByRentalId" parameterType="Long" resultMap="ACostumeRentalsResult">
+        <include refid="selectACostumeRentalsVo"/>
+        where rental_id = #{rentalId}
+    </select>
+
+    <insert id="insertACostumeRentals" parameterType="ACostumeRentals" useGeneratedKeys="true" keyProperty="rentalId">
+        insert into a_costume_rentals
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="costumeId != null">costume_id,</if>
+            <if test="uName != null">u_name,</if>
+            <if test="uPhone != null">u_phone,</if>
+            <if test="rentalTime != null">rental_time,</if>
+            <if test="returnTime != null">return_time,</if>
+            <if test="status != null">status,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="deptId != null">dept_id,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="costumeId != null">#{costumeId},</if>
+            <if test="uName != null">#{uName},</if>
+            <if test="uPhone != null">#{uPhone},</if>
+            <if test="rentalTime != null">#{rentalTime},</if>
+            <if test="returnTime != null">#{returnTime},</if>
+            <if test="status != null">#{status},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateACostumeRentals" parameterType="ACostumeRentals">
+        update a_costume_rentals
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="costumeId != null">costume_id = #{costumeId},</if>
+            <if test="uName != null">u_name = #{uName},</if>
+            <if test="uPhone != null">u_phone = #{uPhone},</if>
+            <if test="rentalTime != null">rental_time = #{rentalTime},</if>
+            <if test="returnTime != null">return_time = #{returnTime},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where rental_id = #{rentalId}
+    </update>
+
+    <delete id="deleteACostumeRentalsByRentalId" parameterType="Long">
+        delete from a_costume_rentals where rental_id = #{rentalId}
+    </delete>
+
+    <delete id="deleteACostumeRentalsByRentalIds" parameterType="String">
+        delete from a_costume_rentals where rental_id in 
+        <foreach item="rentalId" collection="array" open="(" separator="," close=")">
+            #{rentalId}
+        </foreach>
+    </delete>
+</mapper>

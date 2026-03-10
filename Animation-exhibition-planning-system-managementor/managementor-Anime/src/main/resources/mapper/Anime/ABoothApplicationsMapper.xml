@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.managementor.Anime.mapper.ABoothApplicationsMapper">
+    
+    <resultMap type="ABoothApplications" id="ABoothApplicationsResult">
+        <result property="applicationId"    column="application_id"    />
+        <result property="exhibitorId"    column="exhibitor_id"    />
+        <result property="boothId"    column="booth_id"    />
+        <result property="applyTime"    column="apply_time"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectABoothApplicationsVo">
+        select application_id, exhibitor_id, booth_id, apply_time, status, create_by, create_time, update_by, update_time, remark from a_booth_applications
+    </sql>
+
+    <select id="selectABoothApplicationsList" parameterType="ABoothApplications" resultMap="ABoothApplicationsResult">
+        <include refid="selectABoothApplicationsVo"/>
+        <where>  
+            <if test="exhibitorId != null "> and exhibitor_id = #{exhibitorId}</if>
+            <if test="boothId != null  and boothId != ''"> and booth_id = #{boothId}</if>
+            <if test="status != null "> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectABoothApplicationsByApplicationId" parameterType="Long" resultMap="ABoothApplicationsResult">
+        <include refid="selectABoothApplicationsVo"/>
+        where application_id = #{applicationId}
+    </select>
+
+    <insert id="insertABoothApplications" parameterType="ABoothApplications" useGeneratedKeys="true" keyProperty="applicationId">
+        insert into a_booth_applications
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="exhibitorId != null">exhibitor_id,</if>
+            <if test="boothId != null">booth_id,</if>
+            <if test="applyTime != null">apply_time,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="exhibitorId != null">#{exhibitorId},</if>
+            <if test="boothId != null">#{boothId},</if>
+            <if test="applyTime != null">#{applyTime},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateABoothApplications" parameterType="ABoothApplications">
+        update a_booth_applications
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="exhibitorId != null">exhibitor_id = #{exhibitorId},</if>
+            <if test="boothId != null">booth_id = #{boothId},</if>
+            <if test="applyTime != null">apply_time = #{applyTime},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where application_id = #{applicationId}
+    </update>
+
+    <delete id="deleteABoothApplicationsByApplicationId" parameterType="Long">
+        delete from a_booth_applications where application_id = #{applicationId}
+    </delete>
+
+    <delete id="deleteABoothApplicationsByApplicationIds" parameterType="String">
+        delete from a_booth_applications where application_id in 
+        <foreach item="applicationId" collection="array" open="(" separator="," close=")">
+            #{applicationId}
+        </foreach>
+    </delete>
+</mapper>

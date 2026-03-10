@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.authguard.usersystem.mapper.CompetitionMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="CompetitionResultMap" type="com.authguard.usersystem.entity.Competition">
+        <id property="competitionId" column="competition_id" />
+        <result property="name" column="name" />
+        <result property="rules" column="rules" />
+        <result property="image" column="image" />
+        <result property="location" column="location" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+        <result property="remark" column="remark" />
+    </resultMap>
+
+    <!-- 查询所有比赛 -->
+    <select id="selectAllCompetitions" resultMap="CompetitionResultMap">
+        SELECT * FROM a_competitions
+    </select>
+
+</mapper>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.managementor.Anime.mapper.DataStatisticsMapper">
+
+    <!-- 统计参展商总数 -->
+    <select id="countExhibitors" resultType="int">
+        SELECT COUNT(*) FROM a_exhibitors
+    </select>
+
+    <!-- 统计门票订单总数 -->
+    <select id="countTicketOrders" resultType="int">
+        SELECT COUNT(*) FROM a_ticket_orders
+    </select>
+
+    <!-- 统计门票总销量 -->
+    <select id="sumTicketQuantity" resultType="java.lang.Long">
+        SELECT COALESCE(SUM(quantity), 0) FROM a_ticket_orders
+    </select>
+
+    <!-- 统计总收入 -->
+    <select id="sumTotalIncome" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(amount), 0) FROM a_incomes
+    </select>
+
+    <!-- 统计总支出 -->
+    <select id="sumTotalExpense" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(amount), 0) FROM a_expenses
+    </select>
+
+    <!-- 统计比赛总数 -->
+    <select id="countCompetitions" resultType="int">
+        SELECT COUNT(*) FROM a_competitions
+    </select>
+
+    <!-- 统计演出总数 -->
+    <select id="countPerformances" resultType="int">
+        SELECT COUNT(*) FROM a_performance
+    </select>
+
+    <!-- 统计展位总数 -->
+    <select id="countBooths" resultType="int">
+        SELECT COUNT(*) FROM a_booths
+    </select>
+
+    <!-- 统计已占用展位数（status=1表示已占用） -->
+    <select id="countOccupiedBooths" resultType="int">
+        SELECT COUNT(*) FROM a_booths WHERE status = 1
+    </select>
+
+    <!-- 统计比赛报名总数 -->
+    <select id="countCompetitionApplications" resultType="int">
+        SELECT COUNT(*) FROM a_competitionapplications
+    </select>
+
+    <!-- 统计已审批通过的比赛报名数（status=1表示已通过） -->
+    <select id="countApprovedCompetitionApplications" resultType="int">
+        SELECT COUNT(*) FROM a_competitionapplications WHERE status = 1
+    </select>
+
+    <!-- 按日期统计门票销售量（最近N天） -->
+    <select id="selectTicketSalesTrend" resultType="java.util.Map">
+        SELECT
+            DATE_FORMAT(order_time, '%Y-%m-%d') as date,
+            COALESCE(SUM(quantity), 0) as sales,
+            COALESCE(SUM(total_price), 0) as amount
+        FROM a_ticket_orders
+        WHERE order_time >= DATE_SUB(CURDATE(), INTERVAL #{days} DAY)
+        GROUP BY DATE_FORMAT(order_time, '%Y-%m-%d')
+        ORDER BY date ASC
+    </select>
+
+    <!-- 按收入来源统计收入分布 -->
+    <select id="selectIncomeBySource" resultType="java.util.Map">
+        SELECT
+            source as category,
+            COALESCE(SUM(amount), 0) as value
+        FROM a_incomes
+        GROUP BY source
+        ORDER BY value DESC
+    </select>
+
+    <!-- 按类别统计支出分布 -->
+    <select id="selectExpenseByCategory" resultType="java.util.Map">
+        SELECT
+            category,
+            COALESCE(SUM(amount), 0) as value
+        FROM a_expenses
+        GROUP BY category
+        ORDER BY value DESC
+    </select>
+
+    <!-- 统计今日门票销量 -->
+    <select id="sumTodayTicketQuantity" resultType="java.lang.Long">
+        SELECT COALESCE(SUM(quantity), 0)
+        FROM a_ticket_orders
+        WHERE DATE(order_time) = CURDATE()
+    </select>
+
+    <!-- 统计今日收入 -->
+    <select id="sumTodayIncome" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(amount), 0)
+        FROM a_incomes
+        WHERE DATE(record_time) = CURDATE()
+    </select>
+
+    <!-- 按月统计收入支出趋势（最近N个月） -->
+    <select id="selectMonthlyIncomeExpenseTrend" resultType="java.util.Map">
+        SELECT
+            months.month_date as month,
+            COALESCE(income_data.income, 0) as income,
+            COALESCE(expense_data.expense, 0) as expense
+        FROM (
+            SELECT DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL n MONTH), '%Y-%m') as month_date
+            FROM (
+                SELECT 0 as n UNION SELECT 1 UNION SELECT 2 UNION SELECT 3
+                UNION SELECT 4 UNION SELECT 5 UNION SELECT 6 UNION SELECT 7
+                UNION SELECT 8 UNION SELECT 9 UNION SELECT 10 UNION SELECT 11
+            ) numbers
+            WHERE n &lt; #{months}
+        ) months
+        LEFT JOIN (
+            SELECT
+                DATE_FORMAT(record_time, '%Y-%m') as month,
+                SUM(amount) as income
+            FROM a_incomes
+            WHERE record_time >= DATE_SUB(CURDATE(), INTERVAL #{months} MONTH)
+            GROUP BY DATE_FORMAT(record_time, '%Y-%m')
+        ) income_data ON months.month_date = income_data.month
+        LEFT JOIN (
+            SELECT
+                DATE_FORMAT(record_time, '%Y-%m') as month,
+                SUM(amount) as expense
+            FROM a_expenses
+            WHERE record_time >= DATE_SUB(CURDATE(), INTERVAL #{months} MONTH)
+            GROUP BY DATE_FORMAT(record_time, '%Y-%m')
+        ) expense_data ON months.month_date = expense_data.month
+        ORDER BY months.month_date ASC
+    </select>
+
+</mapper>

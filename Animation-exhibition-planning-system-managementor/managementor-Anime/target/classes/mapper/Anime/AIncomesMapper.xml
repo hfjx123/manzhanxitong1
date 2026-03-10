@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.managementor.Anime.mapper.AIncomesMapper">
+    
+    <resultMap type="AIncomes" id="AIncomesResult">
+        <result property="incomeId"    column="income_id"    />
+        <result property="source"    column="source"    />
+        <result property="amount"    column="amount"    />
+        <result property="recordTime"    column="record_time"    />
+        <result property="description"    column="description"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectAIncomesVo">
+        select income_id, source, amount, record_time, description, create_by, create_time, update_by, update_time, remark from a_incomes
+    </sql>
+
+    <select id="selectAIncomesList" parameterType="AIncomes" resultMap="AIncomesResult">
+        <include refid="selectAIncomesVo"/>
+        <where>  
+            <if test="incomeId != null "> and income_id = #{incomeId}</if>
+            <if test="source != null  and source != ''"> and source = #{source}</if>
+            <if test="recordTime != null "> and record_time = #{recordTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectAIncomesByIncomeId" parameterType="Long" resultMap="AIncomesResult">
+        <include refid="selectAIncomesVo"/>
+        where income_id = #{incomeId}
+    </select>
+
+    <insert id="insertAIncomes" parameterType="AIncomes" useGeneratedKeys="true" keyProperty="incomeId">
+        insert into a_incomes
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="source != null">source,</if>
+            <if test="amount != null">amount,</if>
+            <if test="recordTime != null">record_time,</if>
+            <if test="description != null">description,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="source != null">#{source},</if>
+            <if test="amount != null">#{amount},</if>
+            <if test="recordTime != null">#{recordTime},</if>
+            <if test="description != null">#{description},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateAIncomes" parameterType="AIncomes">
+        update a_incomes
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="source != null">source = #{source},</if>
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="recordTime != null">record_time = #{recordTime},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where income_id = #{incomeId}
+    </update>
+
+    <delete id="deleteAIncomesByIncomeId" parameterType="Long">
+        delete from a_incomes where income_id = #{incomeId}
+    </delete>
+
+    <delete id="deleteAIncomesByIncomeIds" parameterType="String">
+        delete from a_incomes where income_id in 
+        <foreach item="incomeId" collection="array" open="(" separator="," close=")">
+            #{incomeId}
+        </foreach>
+    </delete>
+</mapper>

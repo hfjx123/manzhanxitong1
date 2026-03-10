@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.authguard.usersystem.mapper.TicketOrderMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="TicketOrderResultMap" type="com.authguard.usersystem.entity.TicketOrder">
+        <id property="orderId" column="order_id" />
+        <result property="uId" column="u_id" />
+        <result property="ticketId" column="ticket_id" />
+        <result property="ticketCode" column="ticket_code" />
+        <result property="quantity" column="quantity" />
+        <result property="totalPrice" column="total_price" />
+        <result property="client" column="client" />
+        <result property="orderTime" column="order_time" />
+        <result property="status" column="status" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+        <result property="remark" column="remark" />
+    </resultMap>
+
+    <!-- 插入订单 -->
+    <insert id="insertTicketOrder" parameterType="com.authguard.usersystem.entity.TicketOrder">
+        INSERT INTO a_ticket_orders (u_id, ticket_id, ticket_code, quantity, total_price, client, order_time, status, create_by, create_time, update_by, update_time, remark)
+        VALUES (#{uId}, #{ticketId}, #{ticketCode}, #{quantity}, #{totalPrice}, #{client}, CURRENT_TIMESTAMP, 0, #{createBy}, CURRENT_TIMESTAMP, #{updateBy}, #{updateTime}, #{remark})
+    </insert>
+
+    <!-- 查询用户订单 -->
+    <select id="selectOrdersByUserId" resultMap="TicketOrderResultMap">
+        SELECT * FROM a_ticket_orders WHERE u_id = #{uId}
+    </select>
+
+    <!-- 更新订单 -->
+    <update id="updateTicketOrder" parameterType="com.authguard.usersystem.entity.TicketOrder">
+        UPDATE a_ticket_orders
+        <set>
+            <if test="ticketCode != null">ticket_code = #{ticketCode},</if>
+            <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="totalPrice != null">total_price = #{totalPrice},</if>
+            <if test="client != null">client = #{client},</if>
+            <if test="orderTime != null">order_time = #{orderTime},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </set>
+        WHERE order_id = #{orderId}
+    </update>
+
+</mapper>

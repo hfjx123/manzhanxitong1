@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.managementor.Anime.mapper.ACostumesMapper">
+    
+    <resultMap type="ACostumes" id="ACostumesResult">
+        <result property="costumeId"    column="costume_id"    />
+        <result property="name"    column="name"    />
+        <result property="category"    column="category"    />
+        <result property="description"    column="description"    />
+        <result property="image"    column="image"    />
+        <result property="rentalFee"    column="rental_fee"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectACostumesVo">
+        select costume_id, name, category, description, image, rental_fee, status, create_by, create_time, update_by, update_time, remark from a_costumes
+    </sql>
+
+    <select id="selectACostumesList" parameterType="ACostumes" resultMap="ACostumesResult">
+        <include refid="selectACostumesVo"/>
+        <where>  
+            <if test="costumeId != null "> and costume_id = #{costumeId}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="category != null  and category != ''"> and category = #{category}</if>
+            <if test="status != null "> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectACostumesByCostumeId" parameterType="Long" resultMap="ACostumesResult">
+        <include refid="selectACostumesVo"/>
+        where costume_id = #{costumeId}
+    </select>
+
+    <insert id="insertACostumes" parameterType="ACostumes" useGeneratedKeys="true" keyProperty="costumeId">
+        insert into a_costumes
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null">name,</if>
+            <if test="category != null">category,</if>
+            <if test="description != null">description,</if>
+            <if test="image != null">image,</if>
+            <if test="rentalFee != null">rental_fee,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null">#{name},</if>
+            <if test="category != null">#{category},</if>
+            <if test="description != null">#{description},</if>
+            <if test="image != null">#{image},</if>
+            <if test="rentalFee != null">#{rentalFee},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateACostumes" parameterType="ACostumes">
+        update a_costumes
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null">name = #{name},</if>
+            <if test="category != null">category = #{category},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="image != null">image = #{image},</if>
+            <if test="rentalFee != null">rental_fee = #{rentalFee},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where costume_id = #{costumeId}
+    </update>
+
+    <delete id="deleteACostumesByCostumeId" parameterType="Long">
+        delete from a_costumes where costume_id = #{costumeId}
+    </delete>
+
+    <delete id="deleteACostumesByCostumeIds" parameterType="String">
+        delete from a_costumes where costume_id in 
+        <foreach item="costumeId" collection="array" open="(" separator="," close=")">
+            #{costumeId}
+        </foreach>
+    </delete>
+</mapper>

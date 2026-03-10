@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.authguard.usersystem.mapper.TicketMapper">
+    <select id="selectAllTickets" resultType="com.authguard.usersystem.entity.Ticket">
+        SELECT * FROM a_ticket WHERE status = 0
+    </select>
+    <update id="updateTicketQuantity">
+        UPDATE a_ticket SET number = #{number} WHERE ticket_id = #{ticketId}
+    </update>
+</mapper>

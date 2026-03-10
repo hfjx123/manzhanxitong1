@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.managementor.Anime.mapper.AStaffMapper">
+    
+    <resultMap type="AStaff" id="AStaffResult">
+        <result property="staffId"    column="staff_id"    />
+        <result property="jobTitle"    column="job_title"    />
+        <result property="name"    column="name"    />
+        <result property="contactInfo"    column="contact_info"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectAStaffVo">
+        select staff_id, job_title, name, contact_info, create_by, create_time, update_by, update_time, remark from a_staff
+    </sql>
+
+    <select id="selectAStaffList" parameterType="AStaff" resultMap="AStaffResult">
+        <include refid="selectAStaffVo"/>
+        <where>  
+            <if test="staffId != null "> and staff_id = #{staffId}</if>
+            <if test="jobTitle != null  and jobTitle != ''"> and job_title = #{jobTitle}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="contactInfo != null  and contactInfo != ''"> and contact_info = #{contactInfo}</if>
+        </where>
+    </select>
+    
+    <select id="selectAStaffByStaffId" parameterType="Long" resultMap="AStaffResult">
+        <include refid="selectAStaffVo"/>
+        where staff_id = #{staffId}
+    </select>
+
+    <insert id="insertAStaff" parameterType="AStaff" useGeneratedKeys="true" keyProperty="staffId">
+        insert into a_staff
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="jobTitle != null">job_title,</if>
+            <if test="name != null">name,</if>
+            <if test="contactInfo != null">contact_info,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="jobTitle != null">#{jobTitle},</if>
+            <if test="name != null">#{name},</if>
+            <if test="contactInfo != null">#{contactInfo},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateAStaff" parameterType="AStaff">
+        update a_staff
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="jobTitle != null">job_title = #{jobTitle},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="contactInfo != null">contact_info = #{contactInfo},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where staff_id = #{staffId}
+    </update>
+
+    <delete id="deleteAStaffByStaffId" parameterType="Long">
+        delete from a_staff where staff_id = #{staffId}
+    </delete>
+
+    <delete id="deleteAStaffByStaffIds" parameterType="String">
+        delete from a_staff where staff_id in 
+        <foreach item="staffId" collection="array" open="(" separator="," close=")">
+            #{staffId}
+        </foreach>
+    </delete>
+</mapper>

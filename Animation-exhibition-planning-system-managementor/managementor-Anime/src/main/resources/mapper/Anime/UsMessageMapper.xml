@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.managementor.Anime.mapper.UsMessageMapper">
+    
+    <resultMap type="UsMessage" id="UsMessageResult">
+        <result property="messageId"    column="message_id"    />
+        <result property="accountId"    column="account_id"    />
+        <result property="messageName"    column="message_name"    />
+        <result property="messageAge"    column="message_age"    />
+        <result property="messageSex"    column="message_sex"    />
+        <result property="messageAddress"    column="message_address"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectUsMessageVo">
+        select message_id, account_id, message_name, message_age, message_sex, message_address, create_by, create_time, update_by, update_time from us_message
+    </sql>
+
+    <select id="selectUsMessageList" parameterType="UsMessage" resultMap="UsMessageResult">
+        <include refid="selectUsMessageVo"/>
+        <where>  
+            <if test="messageId != null "> and message_id = #{messageId}</if>
+            <if test="accountId != null "> and account_id = #{accountId}</if>
+            <if test="messageName != null  and messageName != ''"> and message_name like concat('%', #{messageName}, '%')</if>
+            <if test="messageAge != null "> and message_age = #{messageAge}</if>
+            <if test="messageSex != null  and messageSex != ''"> and message_sex = #{messageSex}</if>
+            <if test="messageAddress != null  and messageAddress != ''"> and message_address = #{messageAddress}</if>
+        </where>
+    </select>
+    
+    <select id="selectUsMessageByMessageId" parameterType="Long" resultMap="UsMessageResult">
+        <include refid="selectUsMessageVo"/>
+        where message_id = #{messageId}
+    </select>
+
+    <insert id="insertUsMessage" parameterType="UsMessage" useGeneratedKeys="true" keyProperty="messageId">
+        insert into us_message
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="accountId != null">account_id,</if>
+            <if test="messageName != null">message_name,</if>
+            <if test="messageAge != null">message_age,</if>
+            <if test="messageSex != null">message_sex,</if>
+            <if test="messageAddress != null">message_address,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="accountId != null">#{accountId},</if>
+            <if test="messageName != null">#{messageName},</if>
+            <if test="messageAge != null">#{messageAge},</if>
+            <if test="messageSex != null">#{messageSex},</if>
+            <if test="messageAddress != null">#{messageAddress},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUsMessage" parameterType="UsMessage">
+        update us_message
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="accountId != null">account_id = #{accountId},</if>
+            <if test="messageName != null">message_name = #{messageName},</if>
+            <if test="messageAge != null">message_age = #{messageAge},</if>
+            <if test="messageSex != null">message_sex = #{messageSex},</if>
+            <if test="messageAddress != null">message_address = #{messageAddress},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where message_id = #{messageId}
+    </update>
+
+    <delete id="deleteUsMessageByMessageId" parameterType="Long">
+        delete from us_message where message_id = #{messageId}
+    </delete>
+
+    <delete id="deleteUsMessageByMessageIds" parameterType="String">
+        delete from us_message where message_id in 
+        <foreach item="messageId" collection="array" open="(" separator="," close=")">
+            #{messageId}
+        </foreach>
+    </delete>
+</mapper>

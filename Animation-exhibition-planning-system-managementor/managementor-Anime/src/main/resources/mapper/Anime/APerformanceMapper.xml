@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.managementor.Anime.mapper.APerformanceMapper">
+    
+    <resultMap type="APerformance" id="APerformanceResult">
+        <result property="performanceId"    column="performance_id"    />
+        <result property="name"    column="name"    />
+        <result property="image"    column="image"    />
+        <result property="description"    column="description"    />
+        <result property="location"    column="location"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectAPerformanceVo">
+        select performance_id, name, image, description, location, status, create_by, create_time, update_by, update_time, remark from a_performance
+    </sql>
+
+    <select id="selectAPerformanceList" parameterType="APerformance" resultMap="APerformanceResult">
+        <include refid="selectAPerformanceVo"/>
+        <where>  
+            <if test="performanceId != null "> and performance_id = #{performanceId}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="location != null  and location != ''"> and location = #{location}</if>
+            <if test="status != null "> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectAPerformanceByPerformanceId" parameterType="Long" resultMap="APerformanceResult">
+        <include refid="selectAPerformanceVo"/>
+        where performance_id = #{performanceId}
+    </select>
+
+    <insert id="insertAPerformance" parameterType="APerformance" useGeneratedKeys="true" keyProperty="performanceId">
+        insert into a_performance
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null">name,</if>
+            <if test="image != null">image,</if>
+            <if test="description != null">description,</if>
+            <if test="location != null">location,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null">#{name},</if>
+            <if test="image != null">#{image},</if>
+            <if test="description != null">#{description},</if>
+            <if test="location != null">#{location},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateAPerformance" parameterType="APerformance">
+        update a_performance
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null">name = #{name},</if>
+            <if test="image != null">image = #{image},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where performance_id = #{performanceId}
+    </update>
+
+    <delete id="deleteAPerformanceByPerformanceId" parameterType="Long">
+        delete from a_performance where performance_id = #{performanceId}
+    </delete>
+
+    <delete id="deleteAPerformanceByPerformanceIds" parameterType="String">
+        delete from a_performance where performance_id in 
+        <foreach item="performanceId" collection="array" open="(" separator="," close=")">
+            #{performanceId}
+        </foreach>
+    </delete>
+</mapper>

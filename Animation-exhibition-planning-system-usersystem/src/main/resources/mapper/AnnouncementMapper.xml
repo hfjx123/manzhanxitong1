@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.authguard.usersystem.mapper.AnnouncementMapper">
+    <select id="selectActiveAnnouncements" resultType="com.authguard.usersystem.entity.Announcement">
+        SELECT * FROM a_announcements WHERE status = 0
+    </select>
+    <select id="selectAnnouncementById" resultType="com.authguard.usersystem.entity.Announcement">
+        SELECT * FROM a_announcements WHERE announcement_id = #{id}
+    </select>
+</mapper>
